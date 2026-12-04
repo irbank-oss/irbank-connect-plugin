@@ -1,0 +1,26 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "irbank-connect",
+  "version": "1.0.3",
+  "description": "Read-only data on Japanese listed companies: financials, prices, disclosures, and screening by your criteria. No trading or investment advice.",
+  "author": {
+    "name": "IRBANK Inc.",
+    "email": "rikuto.sashida@corp.irbank.net"
+  },
+  "homepage": "https://corp.irbank.net/en/business/connect/",
+  "license": "MIT",
+  "keywords": [
+    "irbank",
+    "japan",
+    "financial-data",
+    "disclosures",
+    "mcp"
+  ],
+  "logo": "assets/logo.svg",
+  "displayName": "IRBANK Connect",
+  "suggestedPrompts": [
+    "Show Toyota (7203) revenue, operating profit and net income for the latest three annual periods, with dates and units.",
+    "Show Sony Group (6758) revenue and operating profit for the latest annual period, with dates and units."
+  ],
+  "repository": "https://github.com/irbank-oss/irbank-connect-plugin"
+}

@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "irbank": {
+      "serverUrl": "https://api.irbank.net/mcp/market"
+    }
+  }
+}
