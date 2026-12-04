@@ -18,6 +18,8 @@ For a local checkout, run `agy plugin install .` from the repository root. Enabl
 
 The only MCP endpoint is `https://api.irbank.net/mcp/market`.
 
+For Cline CLI setup and OAuth authorization, see [llms-install.md](llms-install.md). This repository contains integration metadata and documentation; it does not contain the hosted server implementation.
+
 ## Examples
 
 - Get Toyota (7203) revenue, operating profit and net income for the latest three annual periods, including dates, currency and units.
