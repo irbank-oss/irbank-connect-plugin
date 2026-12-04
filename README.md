@@ -8,7 +8,13 @@ An IRBANK account and an internet connection are required. IRBANK offers free an
 
 ## Install and connect
 
-Install this folder using `agy plugin install ./antigravity-plugin`. Enable IRBANK Connect, open the browser-based IRBANK sign-in prompt, and review the requested permissions. The client discovers OAuth settings and registers using Dynamic Client Registration (DCR).
+Install with Antigravity CLI:
+
+```sh
+agy plugin install https://github.com/irbank-oss/irbank-connect-plugin
+```
+
+For a local checkout, run `agy plugin install .` from the repository root. Enable IRBANK Connect, open the browser-based IRBANK sign-in prompt, and review the requested permissions (`mcp` and `offline_access`). The client discovers OAuth settings and registers using Dynamic Client Registration (DCR).
 
 The only MCP endpoint is `https://api.irbank.net/mcp/market`.
 
@@ -26,4 +32,13 @@ Contact: rikuto.sashida@corp.irbank.net
 
 ## Validation status
 
-This is a local submission candidate. Antigravity sign-in, tool calls and restart/reconnection must be verified before publication. The final public organization/repository URL will be added after it is established under the accepted IRBANK publication policy. No publication or review approval is claimed.
+Tested on 2026-12-04 using Antigravity CLI 1.5.24:
+
+- Strict plugin validation passed.
+- Browser OAuth sign-in completed using DCR and PKCE, without bundled credentials.
+- `screen_securities` and `get_financials` returned Toyota (7203) company and annual financial data.
+- After exiting and restarting the CLI, sign-in persisted. The same tools returned Sony Group (6758) annual financial data without another OAuth sign-in.
+
+Observed client behavior: one response was interrupted by a model-unavailable error after successful tool responses. In another prompt, the model initially overlooked the dynamically loaded MCP tools; asking it to consult the generated IRBANK MCP tool definitions resolved this, and the request completed. These were client/model observations, not OAuth failures. A restart test does not establish behavior after token expiry.
+
+This repository is a Marketplace review candidate. Marketplace approval is not claimed.
