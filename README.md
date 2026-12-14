@@ -1,10 +1,10 @@
 # IRBANK Connect
 
-Read-only data on Japanese listed companies through the hosted IRBANK MCP server.
+Look up Japanese and US company profiles, financial statements, share prices and dividends through the hosted IRBANK MCP server. Search Japanese disclosures and screen Japanese companies using your own criteria. Coverage varies by market.
 
 ## Requirements
 
-An IRBANK account and an internet connection are required. IRBANK offers free and paid usage plans. Usage limits depend on your account. This package does not contain an API key, client secret or fixed OAuth client ID.
+An IRBANK account and an internet connection are required. [Register](https://app.irbank.net/auth/register), verify your email address and complete the required account details on the [MCP setup page](https://app.irbank.net/mcp-api) before connecting. IRBANK offers free and paid usage plans. Usage limits depend on your account. This package does not contain an API key, client secret or fixed OAuth client ID.
 
 ## Install and connect
 
@@ -23,7 +23,7 @@ For Cline CLI setup and OAuth authorization, see [llms-install.md](llms-install.
 ## Examples
 
 - Get Toyota (7203) revenue, operating profit and net income for the latest three annual periods, including dates, currency and units.
-- Get Sony Group (6758) revenue and operating profit for the latest annual period, including dates and units.
+- Find Apple (AAPL) and show its three most recent annual financial statements, including reporting periods, currency, units and sources.
 
 This service supplies factual company and market data. It does not execute trades or provide investment advice.
 
@@ -42,5 +42,7 @@ Tested on 2026-12-04 using Antigravity CLI 1.5.24:
 - After exiting and restarting the CLI, sign-in persisted. The same tools returned Sony Group (6758) annual financial data without another OAuth sign-in.
 
 Observed client behavior: one response was interrupted by a model-unavailable error after successful tool responses. In another prompt, the model initially overlooked the dynamically loaded MCP tools; asking it to consult the generated IRBANK MCP tool definitions resolved this, and the request completed. These were client/model observations, not OAuth failures. A restart test does not establish behavior after token expiry.
+
+On 2026-12-14, the Cline core client listed 29 read-only tools and retrieved company profiles for Toyota and Apple from the same hosted endpoint. See [Cline validation](llms-install.md#validation-status) for scope and limitations.
 
 This repository is a Marketplace review candidate. Marketplace approval is not claimed.

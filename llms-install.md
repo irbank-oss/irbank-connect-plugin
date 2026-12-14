@@ -5,7 +5,7 @@ IRBANK Connect is a hosted, read-only MCP server. This repository contains integ
 ## Requirements
 
 - Cline CLI with remote Streamable HTTP and OAuth support. The setup below uses Cline CLI 3.0.76.
-- An IRBANK account. Free and paid plans have account-specific usage limits.
+- An IRBANK account with a verified email and required account details completed at https://app.irbank.net/mcp-api. Free and paid plans have account-specific usage limits.
 - A browser for signing in to IRBANK.
 
 ## Cline CLI setup
@@ -40,6 +40,8 @@ Tested on 2026-12-04 with Cline CLI 3.0.76 and its bundled `@cline/core` 0.2.2:
 - That Cline core client successfully called `get_organization` for Toyota (`E02144`) and `get_financials` for its latest three annual periods. Responses identified Toyota and included financial periods, values, and unit metadata.
 
 The functional calls were made directly through the bundled Cline core MCP client. An LLM-driven Cline chat and the Cline VS Code extension were not tested. Reusing saved authorization in another process does not establish refresh behavior after token expiry. The first browser flow timed out while awaiting sign-in; restarting authorization completed successfully.
+
+On 2026-12-14, the bundled Cline core client reconnected using the saved configuration without an interactive sign-in. It listed 29 tools, all marked read-only. Two profile calls returned the expected companies: `get_organization` with `edinet_code=E02144` returned Toyota and `get_us_company` with `ticker=AAPL` returned Apple Inc. This check did not exercise all 29 tools or inspect the token exchange.
 
 ## Reference
 
