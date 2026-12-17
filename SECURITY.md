@@ -7,6 +7,8 @@ Please report security vulnerabilities privately through GitHub:
 1. Open the [Security tab](https://github.com/irbank-oss/irbank-connect-plugin/security) of this repository.
 2. Select **Report a vulnerability** and describe the issue.
 
+If you cannot use GitHub, email contact@corp.irbank.net with "Security" in the subject.
+
 Do not report vulnerabilities in public issues, pull requests or discussions.
 
 Please include:
